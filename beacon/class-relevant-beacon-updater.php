@@ -26,10 +26,9 @@ class Relevant_Beacon_Updater {
 
 	/**
 	 * @param string $slug Plugin.
-	 * @param string $by   Who asked for it, in the centre.
 	 * @return true|WP_Error
 	 */
-	public static function update( $slug, $by ) {
+	public static function update( $slug ) {
 		$plugins = Relevant_Beacon_Loader::plugins();
 		if ( ! isset( $plugins[ $slug ] ) || '' === $plugins[ $slug ]['repository'] ) {
 			return self::error( 'unknown_plugin' );
@@ -47,7 +46,7 @@ class Relevant_Beacon_Updater {
 		$result         = self::run();
 		WP_Upgrader::release_lock( self::LOCK );
 		if ( true === $result ) {
-			Relevant_Beacon_Hooks::updated_by( $by );
+			Relevant_Beacon_Hooks::updated_by_centre();
 		}
 		return $result;
 	}

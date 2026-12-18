@@ -1,7 +1,6 @@
 <?php
 /**
- * Success Screens → Settings: the roles with access, and the beacon's
- * switch. Site managers only.
+ * Success Screens → Settings: the roles with access. Site managers only.
  *
  * @package Success_Screens
  */
@@ -32,7 +31,6 @@ class Success_Screens_Roles_Page {
 				'show_in_rest'      => false,
 			)
 		);
-		Relevant_Beacon_Setting::register( self::GROUP );
 	}
 
 	public static function menu() {

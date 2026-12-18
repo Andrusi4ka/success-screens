@@ -27,12 +27,24 @@ class Relevant_Beacon_Signal {
 				'environment' => self::environment(),
 			),
 			'plugins'  => self::plugins(),
-			'events'   => Relevant_Beacon_State::queue(),
+			'events'   => self::events(),
 		);
 		if ( '' !== $identity['previous_url'] ) {
 			$signal['previous_url'] = $identity['previous_url'];
 		}
 		return $signal;
+	}
+
+	/**
+	 * @return array[] Without the user names that beacon 1.0.0 wrote down.
+	 */
+	private static function events() {
+		$out = array();
+		foreach ( Relevant_Beacon_State::queue() as $event ) {
+			unset( $event['user'] );
+			$out[] = $event;
+		}
+		return $out;
 	}
 
 	/**

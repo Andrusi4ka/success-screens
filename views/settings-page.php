@@ -50,7 +50,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php endforeach; ?>
 			</tbody>
 		</table>
-		<?php Relevant_Beacon_Setting::render(); ?>
 		<?php submit_button(); ?>
 	</form>
 </div>

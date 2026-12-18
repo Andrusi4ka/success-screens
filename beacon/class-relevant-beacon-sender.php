@@ -18,6 +18,9 @@ class Relevant_Beacon_Sender {
 	const DELAYS  = array( 10 * MINUTE_IN_SECONDS, HOUR_IN_SECONDS, 6 * HOUR_IN_SECONDS );
 	const TIMEOUT = 5;
 
+	/** Seconds a task may be late before it is taken from WP-Cron. */
+	const PATIENCE = 5 * MINUTE_IN_SECONDS;
+
 	/** @var bool Whether to send at the end of this request. */
 	private static $due = false;
 
@@ -29,10 +32,10 @@ class Relevant_Beacon_Sender {
 	}
 
 	/**
-	 * @return bool Whether the beacon has a centre and may report to it.
+	 * @return bool Whether the beacon has a centre to report to.
 	 */
 	public static function is_on() {
-		return Relevant_Beacon_Address::is_configured() && Relevant_Beacon_State::is_enabled();
+		return Relevant_Beacon_Address::is_configured();
 	}
 
 	/**
@@ -58,6 +61,23 @@ class Relevant_Beacon_Sender {
 	public static function schedule() {
 		if ( ! wp_next_scheduled( self::DAILY ) ) {
 			wp_schedule_event( time() + wp_rand( HOUR_IN_SECONDS, DAY_IN_SECONDS ), 'daily', self::DAILY );
+		}
+	}
+
+	/**
+	 * Where WP-Cron does not run, a signal that is overdue goes out with the
+	 * next visit to the admin.
+	 */
+	public static function catch_up() {
+		if ( wp_doing_cron() ) {
+			return;
+		}
+		foreach ( array( self::RETRY, self::DAILY ) as $hook ) {
+			$due = wp_next_scheduled( $hook );
+			if ( $due && $due < time() - self::PATIENCE ) {
+				wp_clear_scheduled_hook( $hook );
+				self::request();
+			}
 		}
 	}
 

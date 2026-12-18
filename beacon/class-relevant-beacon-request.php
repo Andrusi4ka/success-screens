@@ -60,7 +60,7 @@ class Relevant_Beacon_Request {
 		update_option( self::LAST, $data['time'], false );
 		Relevant_Beacon_Hooks::look();
 		if ( 'update' === $data['purpose'] ) {
-			$done = Relevant_Beacon_Updater::update( $data['plugin'], sanitize_text_field( $data['by'] ) );
+			$done = Relevant_Beacon_Updater::update( $data['plugin'] );
 			if ( is_wp_error( $done ) ) {
 				return $done;
 			}
@@ -69,7 +69,7 @@ class Relevant_Beacon_Request {
 	}
 
 	/**
-	 * What the centre signs, besides the purpose.
+	 * What the centre signs, besides the purpose. "by" is empty nowadays.
 	 *
 	 * @param array $data The request.
 	 * @return string

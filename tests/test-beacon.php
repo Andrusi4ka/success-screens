@@ -89,7 +89,7 @@ class Test_Relevant_Beacon extends WP_UnitTestCase {
 		$this->assertNotFalse( wp_next_scheduled( Relevant_Beacon_Sender::DAILY ) );
 	}
 
-	public function test_activation_names_the_user() {
+	public function test_activation_names_the_role_and_nobody() {
 		$this->log_in();
 		do_action( 'activated_plugin', $this->basename(), false );
 		Relevant_Beacon_Sender::send_if_due();
@@ -98,7 +98,8 @@ class Test_Relevant_Beacon extends WP_UnitTestCase {
 		Relevant_Beacon_Sender::send_if_due();
 		$this->assertSame( array( 'installed' ), wp_list_pluck( $this->sent[0]['body']['events'], 'type' ) );
 		$this->assertSame( array( 'deactivated', 'activated' ), wp_list_pluck( $this->last()['events'], 'type' ) );
-		$this->assertSame( array( 'ola', 'user' ), array( $this->last()['events'][0]['user'], $this->last()['events'][0]['source'] ) );
+		$this->assertSame( array( 'administrator', 'user' ), array( $this->last()['events'][0]['role'], $this->last()['events'][0]['source'] ) );
+		$this->assertStringNotContainsString( '"ola"', wp_json_encode( $this->sent ) );
 		$this->assertSame( array(), Relevant_Beacon_State::queue() );
 	}
 
@@ -131,7 +132,7 @@ class Test_Relevant_Beacon extends WP_UnitTestCase {
 		rmdir( $dir );
 		$events = Relevant_Beacon_State::queue();
 		$this->assertCount( 1, $events );
-		$this->assertSame( array( 'updated', '1.2.0', '1.3.0', 'ola' ), array( $events[0]['type'], $events[0]['from'], $events[0]['to'], $events[0]['user'] ) );
+		$this->assertSame( array( 'updated', '1.2.0', '1.3.0', 'administrator' ), array( $events[0]['type'], $events[0]['from'], $events[0]['to'], $events[0]['role'] ) );
 		// Its folder is gone now: noticed as deleted.
 		Relevant_Beacon_Hooks::look();
 		$this->assertSame( 'deleted', Relevant_Beacon_State::plugins()['beacon-fixture']['status'] );
@@ -215,19 +216,47 @@ class Test_Relevant_Beacon extends WP_UnitTestCase {
 		$this->assertSame( 3, Relevant_Beacon_Access::count( Success_Screens_Roles::ACCESS )['editor'] );
 	}
 
-	public function test_switched_off_it_stores_and_sends_nothing() {
-		do_action( 'activated_plugin', $this->basename(), false );
-		update_option( Relevant_Beacon_State::ENABLED, '0' );
+	public function test_names_an_earlier_beacon_wrote_down_stay_here() {
+		Relevant_Beacon_Hooks::look();
+		Relevant_Beacon_State::add_event( array( 'id' => wp_generate_uuid4(), 'type' => 'updated', 'plugin' => self::SLUG, 'user' => 'ola' ) );
+		Relevant_Beacon_Sender::send();
+		$this->assertSame( 'updated', $this->last()['events'][0]['type'] );
+		$this->assertArrayNotHasKey( 'user', $this->last()['events'][0] );
 		$this->assertSame( array(), Relevant_Beacon_State::queue() );
-		do_action( 'deactivated_plugin', $this->basename(), false );
+	}
+
+	public function test_the_switch_that_was_no_longer_counts() {
+		update_option( 'relevant_beacon_enabled', '0' );
+		Relevant_Beacon_Setting::init();
+		$this->assertFalse( get_option( 'relevant_beacon_enabled' ) );
 		Relevant_Beacon_Hooks::look();
 		Relevant_Beacon_Sender::send_if_due();
-		Relevant_Beacon_Sender::send();
-		$this->assertSame( array( array(), array() ), array( $this->sent, Relevant_Beacon_State::queue() ) );
-		$this->assertFalse( wp_next_scheduled( Relevant_Beacon_Sender::DAILY ) );
-		update_option( Relevant_Beacon_State::ENABLED, '1' );
-		Relevant_Beacon_Sender::send_if_due();
 		$this->assertCount( 1, $this->sent );
+	}
+
+	public function test_a_plugin_with_the_first_beacon_can_still_call_it() {
+		// What Success Screens 1.1.0 does on its settings page.
+		Relevant_Beacon_Setting::register( 'group' );
+		$this->assertSame( '', get_echo( array( 'Relevant_Beacon_Setting', 'render' ) ) );
+	}
+
+	public function test_an_overdue_signal_does_not_wait_for_wp_cron() {
+		Relevant_Beacon_Hooks::look();
+		Relevant_Beacon_Sender::send_if_due();
+		wp_schedule_single_event( time() - 60, Relevant_Beacon_Sender::RETRY );
+		Relevant_Beacon_Hooks::look();
+		Relevant_Beacon_Sender::send_if_due();
+		$this->assertCount( 1, $this->sent, 'WP-Cron has its chance first' );
+		foreach ( array( Relevant_Beacon_Sender::RETRY, Relevant_Beacon_Sender::DAILY ) as $i => $hook ) {
+			wp_clear_scheduled_hook( $hook );
+			wp_schedule_event( time() - 3600, 'daily', $hook );
+			Relevant_Beacon_Hooks::look();
+			Relevant_Beacon_Sender::send_if_due();
+			Relevant_Beacon_Hooks::look();
+			Relevant_Beacon_Sender::send_if_due();
+			$this->assertCount( $i + 2, $this->sent, 'once' );
+		}
+		$this->assertGreaterThan( time(), wp_next_scheduled( Relevant_Beacon_Sender::DAILY ) );
 	}
 
 	public function test_without_a_key_it_does_nothing() {
@@ -251,23 +280,14 @@ class Test_Relevant_Beacon extends WP_UnitTestCase {
 		$running->setValue( null, array() );
 		Relevant_Beacon_Loader::uninstall( self::SLUG );
 		$running->setValue( null, $before );
-		$this->assertSame( array( 'deleted', 'deleted', 'ola' ), array( $this->last()['plugins'][0]['status'], $this->last()['events'][0]['type'], $this->last()['events'][0]['user'] ) );
+		$this->assertSame( array( 'deleted', 'deleted', 'administrator' ), array( $this->last()['plugins'][0]['status'], $this->last()['events'][0]['type'], $this->last()['events'][0]['role'] ) );
 		$this->assertSame( array(), $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'relevant\\_beacon%'" ) );
 		$this->assertFalse( wp_next_scheduled( Relevant_Beacon_Sender::DAILY ) );
 	}
 
-	public function test_uninstalling_one_keeps_the_switch_off_for_another() {
-		update_option( Relevant_Beacon_State::ENABLED, '0' );
-		Relevant_Beacon_Loader::uninstall( 'another-of-ours' );
-		$this->assertFalse( Relevant_Beacon_State::is_enabled() );
-		$this->assertSame( array(), $this->sent );
-	}
-
-	public function test_the_settings_page_has_the_switch() {
+	public function test_the_settings_page_has_no_switch() {
 		$this->log_in();
-		$page = get_echo( array( 'Success_Screens_Roles_Page', 'render' ) );
-		$this->assertMatchesRegularExpression( '/type="checkbox" name="relevant_beacon_enabled" value="1"\s+checked/', $page );
-		$this->assertSame( array( '1', '0', '0' ), array_map( array( 'Relevant_Beacon_Setting', 'sanitize' ), array( '1', '0', array( 'x' ) ) ) );
+		$this->assertStringNotContainsString( 'relevant_beacon', get_echo( array( 'Success_Screens_Roles_Page', 'render' ) ) );
 	}
 
 	public function test_the_code_is_in_small_pieces() {

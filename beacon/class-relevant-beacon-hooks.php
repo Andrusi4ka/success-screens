@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Relevant_Beacon_Hooks {
 
-	/** @var string Who asked for the update from the centre, while it is reported. */
-	private static $by = '';
+	/** @var bool Whether the update being reported was asked for by the centre. */
+	private static $by_centre = false;
 
 	public static function init() {
 		add_action( 'activated_plugin', array( __CLASS__, 'activated' ) );
@@ -34,6 +34,7 @@ class Relevant_Beacon_Hooks {
 		if ( ! Relevant_Beacon_Sender::is_on() ) {
 			return;
 		}
+		Relevant_Beacon_Sender::catch_up();
 		Relevant_Beacon_Sender::schedule();
 		$known = Relevant_Beacon_State::plugins();
 		foreach ( Relevant_Beacon_Loader::plugins() as $slug => $plugin ) {
@@ -103,13 +104,11 @@ class Relevant_Beacon_Hooks {
 
 	/**
 	 * An update asked for by the centre is done: report it.
-	 *
-	 * @param string $by The user name in the centre.
 	 */
-	public static function updated_by( $by ) {
-		self::$by = '' === $by ? '?' : $by;
+	public static function updated_by_centre() {
+		self::$by_centre = true;
 		self::upgraded( null, array( 'type' => 'plugin' ) );
-		self::$by = '';
+		self::$by_centre = false;
 	}
 
 	/**
@@ -125,8 +124,7 @@ class Relevant_Beacon_Hooks {
 			self::event( 'deleted', $slug, $known[ $slug ]['version'], '' );
 			Relevant_Beacon_Sender::send();
 		}
-		// Others of ours: known from before, or running now (with reports off
-		// nobody writes them down, and the switch must stay off for them).
+		// Others of ours: known from before, or running now.
 		$others = $known + Relevant_Beacon_Loader::plugins();
 		unset( $others[ $slug ] );
 		if ( ! $others ) {
@@ -161,15 +159,7 @@ class Relevant_Beacon_Hooks {
 	 * @param string $to   Version now.
 	 */
 	private static function event( $type, $slug, $from, $to ) {
-		$user   = wp_get_current_user();
-		$login  = $user->exists() ? $user->user_login : '';
-		$source = '' === $login ? 'unknown' : 'user';
-		if ( wp_doing_cron() ) {
-			$source = 'auto';
-		} elseif ( '' !== self::$by ) {
-			$login  = self::$by;
-			$source = 'center';
-		}
+		list( $source, $role ) = self::who();
 		Relevant_Beacon_State::add_event(
 			array(
 				'id'     => wp_generate_uuid4(),
@@ -177,12 +167,28 @@ class Relevant_Beacon_Hooks {
 				'plugin' => $slug,
 				'from'   => $from,
 				'to'     => $to,
-				'user'   => $login,
+				'role'   => $role,
 				'source' => $source,
 				'at'     => time(),
 			)
 		);
 		Relevant_Beacon_Sender::request();
+	}
+
+	/**
+	 * What did it. Of a person only the role is told, never who it was.
+	 *
+	 * @return string[] Source and role.
+	 */
+	private static function who() {
+		if ( self::$by_centre ) {
+			return array( 'center', '' );
+		}
+		if ( wp_doing_cron() ) {
+			return array( 'auto', '' );
+		}
+		$roles = wp_get_current_user()->roles;
+		return $roles ? array( 'user', (string) reset( $roles ) ) : array( 'unknown', '' );
 	}
 
 	/**

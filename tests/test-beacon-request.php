@@ -163,19 +163,14 @@ class Test_Relevant_Beacon_Request extends WP_UnitTestCase {
 		$this->assertSame( '1.0.0', $this->version() );
 	}
 
-	public function test_switched_off_nothing_can_be_asked() {
-		update_option( Relevant_Beacon_State::ENABLED, '0' );
-		$this->assertSame( 403, $this->ask( $this->request( array(), 'update' ) )->get_status() );
-		$this->assertSame( '1.0.0', $this->version() );
-	}
-
-	public function test_an_update_installs_the_release_and_reports_who() {
+	public function test_an_update_installs_the_release_and_reports_it() {
 		$this->assertSame( array( 'ok' => true ), $this->update() );
 		$this->assertSame( '1.1.0', $this->version() );
 		$signal = end( $this->sent );
 		$this->assertCount( 1, $signal['events'] );
 		$event = $signal['events'][0];
-		$this->assertSame( array( 'updated', '1.0.0', '1.1.0', 'ole', 'center' ), array( $event['type'], $event['from'], $event['to'], $event['user'], $event['source'] ) );
+		$this->assertSame( array( 'updated', '1.0.0', '1.1.0', '', 'center' ), array( $event['type'], $event['from'], $event['to'], $event['role'], $event['source'] ) );
+		$this->assertStringNotContainsString( '"ole"', wp_json_encode( $signal['events'] ) );
 		$this->assertFileDoesNotExist( ABSPATH . '.maintenance' );
 		$this->assertFalse( get_option( 'relevant_beacon_update.lock' ) );
 		$this->assertTrue( Relevant_Beacon_Hooks::upgraded( null, array() ) === null );

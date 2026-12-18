@@ -17,7 +17,7 @@ Reports to the centre (the Plugin Monitor plugin) which of our plugins a site ha
    require_once __DIR__ . '/beacon/load.php';
    Relevant_Beacon_Loader::uninstall( 'my-plugin' );
    ```
-4. On the settings page: `Relevant_Beacon_Setting::register( $group )` on `admin_init`, and `Relevant_Beacon_Setting::render()` inside the form.
+4. In `readme.txt` and `README.md`: say what is sent (see Success Screens). The plugin needs no settings page for the beacon.
 
 The latest GitHub release must have the plugin as `my-plugin.zip`: that is what "Update" in the centre installs.
 
@@ -26,7 +26,8 @@ The latest GitHub release must have the plugin as `my-plugin.zip`: that is what 
 - The centre can ask for two things, each signed: report now, update one of our plugins. After an update the site is checked; if it fails, the former version is put back.
 - A folder with `.git` in it is never updated.
 - Several plugins on one site: only the newest copy runs, for all of them. After a change here, raise the version in `load.php`.
-- `class-relevant-beacon-loader.php` may come from an older copy: keep its public methods.
-- Nothing runs on the site's own pages. Signals go out from the admin (after the page is sent) and from WP-Cron.
+- `class-relevant-beacon-loader.php` may come from an older copy: keep its public methods and the files it loads. `class-relevant-beacon-setting.php` is there only for plugins with beacon 1.0.0.
+- Of the person who did something only the role is sent, never a name.
+- Nothing runs on the site's own pages. Signals go out from the admin (after the page is sent) and from WP-Cron; where WP-Cron does not run, an overdue one goes out with the next visit to the admin.
 - Without a public key in `config.php` the beacon does nothing.
 - Stored in options named `relevant_beacon_…`, removed with the last of our plugins.

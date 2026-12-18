@@ -14,15 +14,7 @@ class Relevant_Beacon_State {
 
 	const PLUGINS    = 'relevant_beacon_plugins';
 	const QUEUE      = 'relevant_beacon_queue';
-	const ENABLED    = 'relevant_beacon_enabled';
 	const MAX_EVENTS = 100;
-
-	/**
-	 * @return bool Whether the site's administrator lets it report.
-	 */
-	public static function is_enabled() {
-		return '0' !== (string) get_option( self::ENABLED, '1' );
-	}
 
 	/**
 	 * @return array slug => basename, name, version, status.
@@ -92,7 +84,7 @@ class Relevant_Beacon_State {
 	 * Remove everything the beacon stored on the site.
 	 */
 	public static function erase() {
-		$options = array( self::PLUGINS, self::QUEUE, self::ENABLED, Relevant_Beacon_Identity::OPTION, Relevant_Beacon_Address::OPTION, Relevant_Beacon_Sender::FAILED, Relevant_Beacon_Request::LAST );
+		$options = array( self::PLUGINS, self::QUEUE, Relevant_Beacon_Setting::OPTION, Relevant_Beacon_Identity::OPTION, Relevant_Beacon_Address::OPTION, Relevant_Beacon_Sender::FAILED, Relevant_Beacon_Request::LAST );
 		array_map( 'delete_option', $options );
 	}
 }
