@@ -1,0 +1,27 @@
+/* Success Screens → All Screens: tiles. */
+.ss-list__trash { margin-left: 12px; }
+
+.ss-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
+
+.ss-tile { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; transition: box-shadow .15s, border-color .15s; }
+.ss-tile:hover { border-color: #8c8f94; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); }
+
+.ss-tile__preview { position: relative; }
+.ss-tile__link { position: absolute; inset: 0; }
+.ss-tile__stage { display: flex; align-items: center; justify-content: center; height: 220px; padding: 12px; overflow: hidden; background-color: #f6f7f7; background-image: conic-gradient(#eef0f0 25%, transparent 0 50%, #eef0f0 0 75%, transparent 0); background-size: 16px 16px; }
+/* The screen as it is, scaled down. */
+.ss-tile__stage .ss-scope { width: 166%; flex: none; zoom: .6; pointer-events: none; }
+
+.ss-tile__info { display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; }
+.ss-tile__name { overflow: hidden; font-weight: 600; font-size: 14px; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.ss-tile__status { flex: none; padding: 1px 6px; font-size: 11px; color: #50575e; background: #f0f0f1; border-radius: 3px; }
+
+.ss-tile__actions { display: flex; gap: 14px; padding: 4px 14px 12px; }
+.ss-tile__delete { color: #b32d2e; }
+.ss-tile__delete:hover,
+.ss-tile__delete:focus { color: #8a2424; }
+
+.ss-tile--add { align-items: center; justify-content: center; gap: 8px; min-height: 290px; font-size: 14px; font-weight: 600; color: var(--wp-admin-theme-color, #2271b1); text-decoration: none; background: transparent; border: 2px dashed #c3c4c7; }
+.ss-tile--add .dashicons { width: 36px; height: 36px; font-size: 36px; }
+.ss-tile--add:hover,
+.ss-tile--add:focus { color: var(--wp-admin-theme-color-darker-10, #135e96); background: #fff; border-color: var(--wp-admin-theme-color, #2271b1); }

@@ -1,0 +1,19 @@
+/* Success Screens: the animations' SVGs. Colors come from
+   CSS variables set on the screen (Success_Screens_Style). */
+.ssa,
+.ss-scope .ssa { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Check burst */
+.ssa-check .ssa-ring { fill: none; stroke: var(--ssa-ring-color, #2cda94); stroke-width: 40px; stroke-linecap: round; }
+.ssa-check .ssa-mark { fill: none; stroke: var(--ssa-mark-color, #2cda94); stroke-width: 40px; stroke-linecap: round; stroke-linejoin: round; }
+.ssa-check .ssa-fill { fill: var(--ssa-fill-color, #2cda94); opacity: .2; }
+.ssa-check .ssa-ray { fill: none; stroke: var(--ssa-rays-color, #2cda94); stroke-width: 20px; stroke-linecap: round; }
+
+/* Ring and check */
+.ssa-ring .ssa-shape { fill: var(--ssa-ring-color, #2cda94); }
+.ssa-ring .ssa-tick { fill: none; stroke: var(--ssa-check-color, #2cda94); stroke-width: 50px; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Circles */
+.ssa-circles .ssa-outer { fill: var(--ssa-outer-color, #2cda94); opacity: .2; }
+.ssa-circles .ssa-inner { fill: var(--ssa-inner-color, #2cda94); }
+.ssa-circles .ssa-tick { fill: none; stroke: var(--ssa-check-color, #ffffff); stroke-width: 70px; stroke-linecap: round; stroke-linejoin: round; }

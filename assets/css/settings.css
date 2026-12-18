@@ -1,0 +1,5 @@
+/* Success Screens → Settings. */
+.success-screens-settings__roles { max-width: 520px; }
+.success-screens-settings__roles th[scope="row"] { font-weight: 400; }
+.success-screens-settings__check { width: 90px; text-align: center !important; }
+.success-screens-settings__always { margin-left: 6px; padding: 1px 6px; font-size: 11px; color: #50575e; background: #f0f0f1; border-radius: 3px; }

@@ -1,0 +1,17 @@
+/* Success Screens: the classic WordPress blue on the plugin's pages, for
+   WordPress' own buttons and fields there too (WP 7 admin is #3858e9).
+   Windows added to <body> (icon picker, color picker) get it as well. */
+#success-screen-editor,
+#success-screen-shortcode,
+.post-type-success_screen #submitdiv,
+.ss-list,
+.success-screens-settings,
+.ss-icons,
+.pcr-app.ss-pcr {
+	--wp-admin-theme-color: #2271b1;
+	--wp-admin-theme-color--rgb: 34, 113, 177;
+	--wp-admin-theme-color-darker-10: #135e96;
+	--wp-admin-theme-color-darker-10--rgb: 19, 94, 150;
+	--wp-admin-theme-color-darker-20: #0a4b78;
+	--wp-admin-theme-color-darker-20--rgb: 10, 75, 120;
+}

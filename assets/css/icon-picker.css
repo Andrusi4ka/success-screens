@@ -1,0 +1,27 @@
+/* Success Screens: the icon picker window (assets/js/icon-picker.js). */
+.ss-icons { position: fixed; inset: 0; z-index: 100050; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .6); }
+.ss-icons[hidden] { display: none; }
+
+.ss-icons__box { display: flex; flex-direction: column; width: min(860px, 100%); height: min(640px, 100%); background: #fff; border-radius: 4px; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }
+.ss-icons__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid #dcdcde; }
+.ss-icons__head h2 { margin: 0; font-size: 16px; line-height: 1.4; }
+.ss-icons__close { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; color: #50575e; background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.ss-icons__close:hover,
+.ss-icons__close:focus { color: #1d2327; background: #f0f0f1; }
+
+.ss-icons__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 20px; border-bottom: 1px solid #f0f0f1; }
+.ss-icons__search { flex: 1 1 220px; }
+.ss-icons__tabs { display: flex; gap: 4px; padding: 3px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 6px; }
+.ss-icons__tab { padding: 5px 12px; font: inherit; color: #50575e; background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+.ss-icons__tab:hover { color: #1d2327; }
+.ss-icons__tab[aria-pressed="true"] { font-weight: 600; color: var(--wp-admin-theme-color, #2271b1); background: #fff; border-color: var(--wp-admin-theme-color, #2271b1); }
+
+.ss-icons__grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); grid-auto-rows: max-content; gap: 8px; padding: 16px 20px; overflow-y: auto; }
+.ss-icons__item { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 12px 4px 8px; color: #1d2327; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; cursor: pointer; }
+.ss-icons__item svg { width: auto; height: 24px; }
+.ss-icons__item span { width: 100%; overflow: hidden; font-size: 11px; color: #646970; text-overflow: ellipsis; white-space: nowrap; }
+.ss-icons__item:hover,
+.ss-icons__item:focus-visible { color: var(--wp-admin-theme-color, #2271b1); border-color: var(--wp-admin-theme-color, #2271b1); }
+.ss-icons__item.is-current { color: var(--wp-admin-theme-color, #2271b1); border-color: var(--wp-admin-theme-color, #2271b1); box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1); }
+.ss-icons__note { grid-column: 1 / -1; margin: 0; color: #646970; }
+.ss-icons__credit { margin: 0; padding: 8px 20px; font-size: 11px; color: #646970; border-top: 1px solid #f0f0f1; }

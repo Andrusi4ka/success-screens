@@ -1,0 +1,64 @@
+/* Success Screens: a success screen, on the site and in the admin.
+   The values come from CSS variables (Success_Screens_Style).
+   Every rule starts with .ss-scope (the screen's wrapper): two classes
+   outweigh resets of the page around it, such as WPForms' modern styles
+   ("div.wpforms-container-full *" zeroes margins, padding, borders…). */
+
+/* In a WPForms confirmation: no WPForms box around the screen. !important:
+   WPForms' own selectors (classic and modern styles) are stronger, and this
+   only applies where a success screen is inside. */
+.wpforms-confirmation-container-full:has(.success-screen),
+.wpforms-confirmation-container:has(.success-screen) { padding: 0 !important; color: inherit !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+.wpforms-confirmation-container-full:has(.success-screen) > p:empty { display: none; }
+
+.ss-scope .success-screen {
+	box-sizing: border-box;
+	padding: var(--ss-padding, 40px);
+	font-size: 1rem;
+	color: var(--ss-text-color, #50575e);
+	text-align: center;
+	background: var(--ss-bg, #fff);
+	border: var(--ss-border-width, 1px) solid var(--ss-border-color, #e2e8e5);
+	border-radius: var(--ss-radius, 12px);
+}
+.ss-scope .success-screen [hidden] { display: none !important; }
+
+.ss-scope .success-screen--align-left { text-align: left; }
+.ss-scope .success-screen--shadow-soft { box-shadow: 0 6px 24px rgba(0, 0, 0, .08); }
+.ss-scope .success-screen--shadow-strong { box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
+
+.ss-scope .success-screen__animation { width: var(--ss-anim-size, 120px); max-width: 100%; margin: 0 auto 20px; }
+.ss-scope .success-screen--align-left .success-screen__animation { margin-left: 0; }
+
+.ss-scope .success-screen__title { margin: 0 0 8px; font-size: 1.5em; font-weight: 700; line-height: 1.3; color: var(--ss-title-color, #17352c); }
+.ss-scope .success-screen__text { line-height: 1.6; }
+.ss-scope .success-screen__text p { margin: 0 0 1em; }
+.ss-scope .success-screen__text > :first-child { margin-top: 0; }
+.ss-scope .success-screen__text > :last-child { margin-bottom: 0; }
+
+.ss-scope .success-screen__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5em;
+	vertical-align: middle;
+	margin-top: 20px;
+	/* The 2px border is taken out of the padding: the button keeps its size. */
+	padding: calc(.75em - 2px) calc(1.5em - 2px);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--ss-button-color, #fff);
+	text-decoration: none;
+	background: var(--ss-button-bg, #2cda94);
+	border: 2px solid var(--ss-button-border, #2cda94);
+	border-radius: var(--ss-button-radius, 6px);
+	transition: filter .15s;
+}
+.ss-scope .success-screen__button:hover,
+.ss-scope .success-screen__button:focus { color: var(--ss-button-color, #fff); filter: brightness(.93); }
+
+/* The button's icon (in the color of its text) or image, left or right of the text. */
+.ss-scope .success-screen__media { display: inline-flex; flex: none; }
+.ss-scope .success-screen__media svg,
+.ss-scope .success-screen__media img { display: block; width: auto; max-width: none; height: var(--ss-media-size, 16px); }
+.ss-scope .success-screen--media-right .success-screen__media { order: 1; }

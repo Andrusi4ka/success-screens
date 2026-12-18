@@ -1,0 +1,6 @@
+/* Success Screens: a shortcode with its Copy button. */
+.ss-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ss-copy__code { padding: 3px 6px; font-size: 12px; user-select: all; background: #f0f0f1; border-radius: 3px; }
+
+.ss-tile__shortcode { padding: 6px 14px 0; }
+#success-screen-shortcode .ss-copy { margin-top: 6px; }
