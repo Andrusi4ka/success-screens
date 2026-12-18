@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,13 @@ admin's own text is run, never what visitors type.
 Settings: choose which roles have access to the plugin. Administrators
 always have access.
 
+Reports to Relevant: once a day, and when one of Relevant's plugins is
+installed, updated, switched on or off or deleted, the site tells Relevant AS
+its address, its WordPress and PHP versions, the plugin's version, how many
+users of each role have access, and the user name behind the change. Relevant
+can ask the site to report or to update the plugin. Site managers can switch
+this off under Success Screens → Settings.
+
 == Credits ==
 
 Button icons: Font Awesome Free 7.3.1 by Fonticons, Inc.
@@ -38,6 +45,10 @@ Button icons: Font Awesome Free 7.3.1 by Fonticons, Inc.
 2. Activate. Success screens show in WPForms (Lite or Pro) confirmations, so WPForms should be active too.
 
 == Changelog ==
+
+= 1.1.0 =
+* The site tells Relevant which version it has and when the plugin is updated, and Relevant can update the plugin from afar. If the site fails after such an update, the former version is put back.
+* Settings: "Reports to Relevant" can be switched off.
 
 = 1.0.2 =
 * WPForms is no longer locked on: it can be deactivated or deleted while Success Screens is active, and WPForms Lite works too. Without WPForms, the plugin's pages show a notice.

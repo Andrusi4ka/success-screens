@@ -11,6 +11,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/beacon/load.php';
+
 ( function () {
 	$uninstall_site = function () {
 		global $wpdb;
@@ -25,6 +27,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 		// Options: roles, versions for "What's new", and any later ones.
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'success_screens_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off cleanup.
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_success_screens_' ) . '%', $wpdb->esc_like( '_transient_timeout_success_screens_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off cleanup.
+
+		// Tells the centre, and removes what the beacon stored.
+		Relevant_Beacon_Loader::uninstall( 'success-screens' );
 	};
 
 	if ( is_multisite() ) {

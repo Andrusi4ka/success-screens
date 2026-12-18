@@ -27,6 +27,12 @@ Only the admin's own text runs as shortcodes. Anything a visitor types is shown 
 
 Under **Success Screens → Settings**, choose which roles can use the plugin. Administrators always can.
 
+## Reports to Relevant
+
+Once a day, and when one of Relevant's plugins is installed, updated, activated, deactivated or deleted, the site tells Relevant AS its address, its WordPress and PHP versions, the plugin's version, how many users of each role have access, and the user name behind the change. Relevant can ask the site to report or to update the plugin. Nothing runs on the site's own pages.
+
+Site managers can switch this off under **Success Screens → Settings**. See [beacon/README.md](beacon/README.md).
+
 ## Requirements
 
 - WordPress 6.5 or later, PHP 7.4 or later
