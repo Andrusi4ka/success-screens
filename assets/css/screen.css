@@ -33,6 +33,12 @@
 .ss-scope .success-screen__title { margin: 0 0 8px; font-size: 1.5em; font-weight: 700; line-height: 1.3; color: var(--ss-title-color, #17352c); }
 .ss-scope .success-screen__text { line-height: 1.6; }
 .ss-scope .success-screen__text p { margin: 0 0 1em; }
+/* The text color from the settings: WPForms paints confirmation paragraphs #333
+   with a stronger selector, themes may too. A color set in the text itself stays. */
+.ss-scope .success-screen__text :is(p, li):not([style*="color"]) { color: inherit !important; }
+/* Lists: WPForms zeroes their space; the bullets stay next to centered text. */
+.ss-scope .success-screen__text :is(ul, ol) { margin: 0 0 1em; padding: 0 0 0 1.25em; }
+.ss-scope .success-screen--align-center .success-screen__text :is(ul, ol) { padding-left: 0; list-style-position: inside; }
 .ss-scope .success-screen__text > :first-child { margin-top: 0; }
 .ss-scope .success-screen__text > :last-child { margin-bottom: 0; }
 
@@ -54,8 +60,14 @@
 	border-radius: var(--ss-button-radius, 6px);
 	transition: filter .15s;
 }
+/* The button text color from the settings, whatever themes do to links. */
+.ss-scope .success-screen__button,
+.ss-scope .success-screen__button:visited,
 .ss-scope .success-screen__button:hover,
-.ss-scope .success-screen__button:focus { color: var(--ss-button-color, #fff); filter: brightness(.93); }
+.ss-scope .success-screen__button:focus { color: var(--ss-button-color, #fff) !important; }
+.ss-scope .success-screen__button > * { color: inherit !important; }
+.ss-scope .success-screen__button:hover,
+.ss-scope .success-screen__button:focus { filter: brightness(.93); }
 
 /* The button's icon (in the color of its text) or image, left or right of the text. */
 .ss-scope .success-screen__media { display: inline-flex; flex: none; }

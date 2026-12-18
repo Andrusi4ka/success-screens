@@ -4,7 +4,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: wpforms
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,12 @@ Button icons: Font Awesome Free 7.3.1 by Fonticons, Inc.
 2. Activate. WPForms (Lite or Pro) must be installed and active.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed: the text color from the settings is used inside WPForms confirmations (WPForms painted the paragraphs dark grey).
+* Fixed: Woodmart's primary color is the default for new screens also when it was never saved in Theme Settings, and with Woodmart presets.
+* The button text color holds against themes that color links.
+* Lists in the text keep their bullets next to centered text.
 
 = 1.0.0 =
 * First release.
