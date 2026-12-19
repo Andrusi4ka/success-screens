@@ -27,8 +27,8 @@ class Relevant_Beacon_Hooks {
 
 	/**
 	 * Compare the plugins running with what was last known, and report any
-	 * change nobody told of (files replaced over FTP). The centre works out
-	 * the event.
+	 * change nobody told of (files replaced over FTP), or a new update that
+	 * WordPress offers. The centre works out the event.
 	 */
 	public static function look() {
 		if ( ! Relevant_Beacon_Sender::is_on() ) {
@@ -197,12 +197,29 @@ class Relevant_Beacon_Hooks {
 	 * @return array As Relevant_Beacon_State keeps it.
 	 */
 	private static function describe( $plugin, $status ) {
+		$basename = plugin_basename( $plugin['file'] );
+		$header   = self::header( $plugin['file'] );
 		return array(
-			'basename' => plugin_basename( $plugin['file'] ),
-			'name'     => $plugin['name'],
-			'version'  => self::version( $plugin['file'] ),
-			'status'   => $status,
+			'basename'    => $basename,
+			'name'        => $plugin['name'],
+			'version'     => $header['version'],
+			'status'      => $status,
+			'available'   => self::available( $basename ),
+			'description' => $header['description'],
+			'author'      => $header['author'],
 		);
+	}
+
+	/**
+	 * The newer version WordPress offers to update to (on Plugins and on
+	 * Updates). The plugin's own update checker puts it there.
+	 *
+	 * @param string $basename Plugin, as WordPress names it.
+	 * @return string '' when there is none.
+	 */
+	private static function available( $basename ) {
+		$updates = get_site_transient( 'update_plugins' );
+		return isset( $updates->response[ $basename ]->new_version ) ? (string) $updates->response[ $basename ]->new_version : '';
 	}
 
 	/**
@@ -210,8 +227,18 @@ class Relevant_Beacon_Hooks {
 	 * @return string Its version, '' when there is none.
 	 */
 	public static function version( $file ) {
-		$data = is_readable( $file ) ? get_file_data( $file, array( 'version' => 'Version' ) ) : array( 'version' => '' );
-		return $data['version'];
+		return self::header( $file )['version'];
+	}
+
+	/**
+	 * What the plugin says of itself in its main file, as on Plugins.
+	 *
+	 * @param string $file Main file.
+	 * @return string[] version, description, author; '' each when missing.
+	 */
+	private static function header( $file ) {
+		$fields = array( 'version' => 'Version', 'description' => 'Description', 'author' => 'Author' );
+		return is_readable( $file ) ? get_file_data( $file, $fields ) : array_fill_keys( array_keys( $fields ), '' );
 	}
 
 	/**

@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,9 +29,11 @@ always have access.
 
 Reports to Relevant: once a day, and when one of Relevant's plugins is
 installed, updated, switched on or off or deleted, the site tells Relevant AS
-its address, its WordPress and PHP versions, the plugin's version, how many
-users of each role have access, and the role (never the name) of the user
-behind the change. This is how Relevant knows where a fix is needed. Relevant
+its address, its WordPress and PHP versions, the plugin's version and the
+newer one WordPress offers, how many users of each role have access, and the
+role (never the name) of the user behind the change; also what the plugin
+says of itself: its description, author, requirements, latest changes and the
+pictures of its README. This is how Relevant knows where a fix is needed. Relevant
 can ask the site to report or to update the plugin.
 
 == Credits ==
@@ -45,6 +47,9 @@ Button icons: Font Awesome Free 7.3.1 by Fonticons, Inc.
 2. Activate. Success screens show in WPForms (Lite or Pro) confirmations, so WPForms should be active too.
 
 == Changelog ==
+
+= 1.1.2 =
+* Reports to Relevant also tell what the plugin says of itself (description, author, requirements, latest changes, the pictures of its README) and which newer version WordPress offers, so Relevant sees at once which sites need an update.
 
 = 1.1.1 =
 * Reports to Relevant no longer hold user names, only the role of whoever made a change.

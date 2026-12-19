@@ -86,7 +86,25 @@ class Test_Relevant_Beacon extends WP_UnitTestCase {
 		$this->assertMatchesRegularExpression( '/\A[a-f0-9]{64}\z/', $this->sent[0]['token'] );
 		$plugin = $this->last()['plugins'][0];
 		$this->assertSame( array( self::SLUG, SUCCESS_SCREENS_VERSION, 'active' ), array( $plugin['slug'], $plugin['version'], $plugin['status'] ) );
+		$this->assertStringStartsWith( 'Ready-made success screens for WPForms', $plugin['description'], 'as on Plugins' );
+		$this->assertSame( 'Relevant AS', $plugin['author'] );
+		$this->assertSame( array( 'Andrusi4ka/success-screens', '6.5', '7.4' ), array( $plugin['repository'], $plugin['requires'], $plugin['requires_php'] ), 'from the readme' );
+		$this->assertSame( SUCCESS_SCREENS_VERSION, $plugin['changelog'][0]['version'] );
+		$this->assertLessThanOrEqual( Relevant_Beacon_Signal::CHANGES, count( $plugin['changelog'] ) );
+		$this->assertSame( 'docs/screenshot.png', $plugin['screenshots'][0]['path'], 'the pictures of its README.md' );
 		$this->assertNotFalse( wp_next_scheduled( Relevant_Beacon_Sender::DAILY ) );
+	}
+
+	public function test_an_update_wordpress_offers_is_reported() {
+		Relevant_Beacon_Hooks::look();
+		Relevant_Beacon_Sender::send_if_due();
+		$this->assertSame( '', $this->last()['plugins'][0]['available'] );
+		set_site_transient( 'update_plugins', (object) array( 'response' => array( $this->basename() => (object) array( 'new_version' => '9.0.0' ) ) ) );
+		Relevant_Beacon_Hooks::look();
+		Relevant_Beacon_Sender::send_if_due();
+		delete_site_transient( 'update_plugins' );
+		$this->assertCount( 2, $this->sent, 'sent at once, not the next day' );
+		$this->assertSame( '9.0.0', $this->last()['plugins'][0]['available'] );
 	}
 
 	public function test_activation_names_the_role_and_nobody() {

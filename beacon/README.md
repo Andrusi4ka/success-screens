@@ -28,6 +28,7 @@ The latest GitHub release must have the plugin as `my-plugin.zip`: that is what 
 - Several plugins on one site: only the newest copy runs, for all of them. After a change here, raise the version in `load.php`.
 - `class-relevant-beacon-loader.php` may come from an older copy: keep its public methods and the files it loads. `class-relevant-beacon-setting.php` is there only for plugins with beacon 1.0.0.
 - Of the person who did something only the role is sent, never a name.
+- With each plugin go (since 1.2.0): its description and author from its main file, as on Plugins; the newer version WordPress on the site offers to update to, from which the centre shows which sites need an update; its repository; and from its `readme.txt` "Requires at least", "Requires PHP", "Tested up to" and the latest three versions of the changelog; and the pictures of its `README.md` (`![caption](docs/picture.png)`, at most six, paths within the plugin only), which the centre shows from GitHub. A new update offered is sent at once.
 - Nothing runs on the site's own pages. Signals go out from the admin (after the page is sent) and from WP-Cron; where WP-Cron does not run, an overdue one goes out with the next visit to the admin.
 - Without a public key in `config.php` the beacon does nothing.
 - Stored in options named `relevant_beacon_…`, removed with the last of our plugins.

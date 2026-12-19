@@ -17,4 +17,4 @@ if ( ! class_exists( 'Relevant_Beacon_Loader', false ) ) {
 	require __DIR__ . '/class-relevant-beacon-loader.php';
 }
 
-Relevant_Beacon_Loader::add( '1.1.0', __DIR__ );
+Relevant_Beacon_Loader::add( '1.2.0', __DIR__ );
