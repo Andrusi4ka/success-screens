@@ -3,7 +3,7 @@ Contributors: relevantas
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ Button icons: Font Awesome Free 7.3.1 by Fonticons, Inc.
 2. Activate. Success screens show in WPForms (Lite or Pro) confirmations, so WPForms should be active too.
 
 == Changelog ==
+
+= 1.1.3 =
+* New screenshots of the editor and of the list of screens, and an icon for the plugin.
 
 = 1.1.2 =
 * Reports to Relevant also tell what the plugin says of itself (description, author, requirements, latest changes, the pictures of its README) and which newer version WordPress offers, so Relevant sees at once which sites need an update.

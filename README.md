@@ -1,8 +1,12 @@
+<img src="docs/icon.svg" width="96" alt="" align="right">
+
 # Success Screens for WPForms
 
 Ready-made success screens for WPForms: an animation, a title, text and a button, shown in place of the plain message after a form is sent.
 
 ![The success screen editor: settings in groups on the left, live preview on the right](docs/screenshot.png)
+
+![All screens as cards, each with its shortcode](docs/screenshot-screens.png)
 
 ## What it does
 
