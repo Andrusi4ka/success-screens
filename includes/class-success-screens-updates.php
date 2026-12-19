@@ -1,9 +1,13 @@
 <?php
 /**
  * Updates from GitHub releases (Plugin Update Checker): a release tagged
- * "vX.Y.Z" with a success-screens.zip asset shows up under Plugins like any
- * other update. It also adds "View details" and "Check for updates" to the
- * plugin's row.
+ * "vX.Y.Z" with success-screens.zip and update.json (both made by
+ * .github/workflows/release.yml) shows up under Plugins like any other update.
+ * It also adds "View details" and "Check for updates" to the plugin's row.
+ *
+ * The site reads the release's update.json, a plain file: GitHub's API allows
+ * 60 requests an hour from one server, too few for many sites with many
+ * plugins on it ("HTTP status code: 403").
  *
  * Not for a git working copy (a ".git" folder in the plugin folder): an
  * update replaces the whole folder and would wipe the work in progress.
@@ -31,9 +35,9 @@ class Success_Screens_Updates {
 		}
 		require_once $library;
 
-		$checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( SUCCESS_SCREENS_REPOSITORY, SUCCESS_SCREENS_FILE, self::SLUG );
-		// The release's zip holds just the plugin, not the repository's dev files.
-		$checker->getVcsApi()->enableReleaseAssets( '/success-screens\.zip($|[?&#])/i' );
+		$checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker( SUCCESS_SCREENS_REPOSITORY . 'releases/latest/download/update.json', SUCCESS_SCREENS_FILE, self::SLUG );
+		// A file takes no questions: nothing about the site (its versions, its language) goes with the request.
+		$checker->addQueryArgFilter( '__return_empty_array' );
 	}
 
 	/**
